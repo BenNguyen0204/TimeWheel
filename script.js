@@ -8,7 +8,7 @@
             var theme = localStorage.getItem(THEME_KEY);
             if (theme === "light") {
                 document.body.classList.add("light");
-                themeToggle.textContent = "Dark Mode";
+                themeToggle.textContent = "☾ Dark";
             }
         } catch (e) {
             console.error("Error loading theme:", e);
@@ -17,7 +17,7 @@
     themeToggle.addEventListener("click", () => {
         document.body.classList.toggle("light");
         var isLight = document.body.classList.contains("light");
-        themeToggle.textContent = isLight ? "Dark Mode" : "Light Mode";
+        themeToggle.textContent = isLight ? "☾ Dark" : "☀ Light";
         try {
             localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
         } catch (e) {
@@ -131,8 +131,6 @@
         if (blocks.length === 0) {
             var empty = document.createElement("li");
             empty.textContent = "No time blocks yet.";
-            empty.style.border = "none";
-            empty.style.color = "var(--muted)";
             blocksList.appendChild(empty);
             return;
         }
@@ -144,21 +142,19 @@
             swatch.className = "swatch";
             swatch.style.background = block.color;
 
-            var text = document.createElement("span");
-            text.style.flex = "1";
-            text.textContent = formatMinutes(block.start) + "\u2013" + formatMinutes(block.end) + "  " + block.label;
+            var name = document.createElement("span");
+            name.className = "block-label";
+            name.textContent = block.label;
+
+            var time = document.createElement("span");
+            time.className = "block-time";
+            time.textContent = formatMinutes(block.start) + "\u2013" + formatMinutes(block.end);
 
             var removeBtn = document.createElement("button");
             removeBtn.type = "button";
-            removeBtn.textContent = "Remove";
-            removeBtn.style.marginLeft = "auto";
-            removeBtn.style.background = "transparent";
-            removeBtn.style.border = "1px solid var(--panel-edge)";
-            removeBtn.style.color = "var(--muted)";
-            removeBtn.style.borderRadius = "6px";
-            removeBtn.style.padding = "6px 10px";
-            removeBtn.style.fontSize = "12px";
-            removeBtn.style.cursor = "pointer";
+            removeBtn.className = "remove-btn";
+            removeBtn.textContent = "\u00d7";
+            removeBtn.setAttribute("aria-label", "Remove " + block.label);
             removeBtn.addEventListener("click", function () {
                 blocks = blocks.filter(function (b) {
                     return b.id !== block.id;
@@ -169,7 +165,8 @@
             });
 
             li.appendChild(swatch);
-            li.appendChild(text);
+            li.appendChild(name);
+            li.appendChild(time);
             li.appendChild(removeBtn);
             blocksList.appendChild(li);
         });
@@ -245,7 +242,7 @@
         var minutes = now.getHours() * 60 + now.getMinutes();
         var rotation = (pctFor(minutes) / 100) * 360 + 180;
         hand.style.transform = "translate(-50%, 0) rotate(" + rotation + "deg)";
-        nowLabel.textContent = "current time: " + formatMinutes(minutes);
+        nowLabel.textContent = formatMinutes(minutes);
     }
 
     setupColorPicker();

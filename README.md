@@ -1,35 +1,56 @@
 # Day Clock
 
-A 24-hour clock that colors itself in based on your daily schedule.
+A 24-hour clock that colors itself in based on your daily schedule. Plain HTML, CSS, and JavaScript, with nothing to install.
 
-## What it does
+![Day Clock screenshot: dark theme showing a day filled with Sleep, Class, Work, and Gym blocks](docs/screenshot.png)
 
-- Add a time block (start, end, label, color)
-- The clock face fills in that section with your chosen color
-- Hour marks around the dial (every 3 hours, with minor ticks in between) show you where each time falls
-- The hour hand shows the current time and moves on its own
-- Everything is saved in your browser, so it's still there next time you open the page
+## Features
 
-## How to use it
+- Add time blocks with a start, end, label, and one of 16 colors
+- Each block fills its section of the 24-hour clock face
+- Blocks can cross midnight (e.g. `23:00` to `07:00`)
+- When blocks overlap, the newest one is drawn on top
+- The hour hand and digital time follow your computer's clock
+- Dark / light theme
+- Blocks and theme are remembered in `localStorage`
 
-1. Open `index.html` in any browser
-2. Enter a start and end time in 24-hour format (e.g. `14:30`)
-3. Type a label (e.g. "Class", "Work", "Sleep")
-4. Pick a color
-5. Click **Add to clock**
+## Tech stack
 
-Remove a block anytime with the **Remove** button next to it.
+| Layer    | Tools                                |
+| -------- | ------------------------------------ |
+| Frontend | HTML, CSS, JavaScript (no libraries) |
+| Storage  | Browser `localStorage`               |
 
-## Files
+## Project structure
 
-| File | What it's for |
-|---|---|
-| `index.html` | Page structure |
-| `style.css` | Look and feel |
-| `script.js` | Clock logic, form handling, saving data |
+```
+TimeWheel/
+├── index.html            # Page structure
+├── style.css             # Layout and dark / light themes
+├── script.js             # Clock, form, theme toggle, saving
+├── docs/
+│   └── screenshot.png    # UI screenshot used in this README
+└── README.md
+```
 
-## Notes
+## Getting started
 
-- No install, no server, no build step — just open `index.html`.
-- Data is stored locally in your browser (`localStorage`). It won't sync across devices or browsers.
-- Times that cross midnight (e.g. `22:00` to `02:00`) are handled fine.
+```bash
+git clone https://github.com/BenNguyen0204/TimeWheel.git
+```
+
+Open `index.html` in any modern browser.
+
+## Usage
+
+1. Enter a start and end time in 24-hour format (e.g. `14:30`)
+2. Type a label (e.g. "Class")
+3. Pick a color
+4. Click **+** to add the block to the clock
+
+To remove a block, click the **×** next to it.
+
+## Good to know
+
+- Data stays in your browser. It doesn't sync across devices, and clearing site data erases it.
+- A block can't start and end at the same time, so a full 24-hour block isn't possible.
